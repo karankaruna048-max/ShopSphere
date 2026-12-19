@@ -21,6 +21,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv(BASE_DIR / ".env")
+
+RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID")
+RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET")
+
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-$)49j*bpi!vn#a10ai_1#5q)qy+o-y8im$f7xxt6f0vcu22j-%'
 
@@ -52,6 +60,7 @@ INSTALLED_APPS = [
     'reviews',
     'sellers',
     "django_filters",
+    "coupons",
 
 
 ]
